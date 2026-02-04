@@ -1,0 +1,60 @@
+### Variables Globales
+# Copia tu token de Postman (Access Token) y pégalo aquí abajo:
+@auth_token = eyJraWQiOiJqaFwvTmlMdmhRNkRRVzBDTk9sRHVNRGpRV0FJNjJpWTNKNUUxc29mYjIxVT0iLCJhbGciOiJSUzI1NiJ9.eyJzdWIiOiIxMWJiYTU0MC1hMDExLTcwZTctNmUwMy01MTJhZWJmOWY3MDEiLCJpc3MiOiJodHRwczpcL1wvY29nbml0by1pZHAudXMtZWFzdC0yLmFtYXpvbmF3cy5jb21cL3VzLWVhc3QtMl9Fbnk5TWNzWVoiLCJ2ZXJzaW9uIjoyLCJjbGllbnRfaWQiOiIzZmwzaW8zaWdqajM5bzBoZDY3ajBhZzUyYSIsIm9yaWdpbl9qdGkiOiI1ZjVjZjY2Ny0yMDk5LTRmMzAtYTQ2Zi01OWM1MGJkYzBjODAiLCJldmVudF9pZCI6Ijg5NmU1ZjYxLWJiNGQtNGNjZi1iMDQ4LWVjZmNjMDNiNTIwMCIsInRva2VuX3VzZSI6ImFjY2VzcyIsInNjb3BlIjoib3BlbmlkIHByb2ZpbGUgZW1haWwiLCJhdXRoX3RpbWUiOjE3NzAyNDI4OTcsImV4cCI6MTc3MDI0NjQ5NywiaWF0IjoxNzcwMjQyODk3LCJqdGkiOiIzMjVkM2QxMi01ZTFmLTRhMDItYjExNC05NWYwNzRiNzMwMmYiLCJ1c2VybmFtZSI6IjExYmJhNTQwLWEwMTEtNzBlNy02ZTAzLTUxMmFlYmY5ZjcwMSJ9.YF2Fua_CHhJDKiRulf80BJKaB-eKGEVUvA8AiXiLTkNuddJ3iTWpnoj8aFEC3hd8azH3csh5j0JADSwOUFKT5VW3GpFb9LdnuFUJ5TgnCV4ftswMqoCirxoicb8SggozQuyr4_n9Ds1B3j-Q5HxlhY4JE32zam7FfBmbDtTg-w7ZVksy0Gjd7MlgvgESus1EJ81Lsjz_BgBH-gv6PDMtg871avSv7OBd_3Pt7ZebnEbIXZ5PYE2onvOL0rRGa5N11QivwX37IzjO2TzPEmeFASHAdk4uc0eJVN-QO1N_sOEtU6yeKSpBM25ED3ajGYbDmuuVX6e_tNLNmvVH7joBrg
+@host = http://localhost:8080
+
+### ==========================================
+### NIVEL 1: PÚBLICO (Sin seguridad)
+### ==========================================
+
+### Health Check
+GET {{host}}/public/health
+Accept: application/json
+
+### ==========================================
+### NIVEL 2: AUTENTICADO (Cualquier Usuario)
+### ==========================================
+
+### Obtener todas las reglas
+# Requiere token válido. Puede ser un usuario sin grupos.
+GET {{host}}/api/rules
+Authorization: Bearer {{auth_token}}
+Accept: application/json
+
+### Obtener una regla por ID
+GET {{host}}/api/rules/1
+Authorization: Bearer {{auth_token}}
+Accept: application/json
+
+### ==========================================
+### NIVEL 3: SOLO ADMINISTRADOR (Rol ADMIN)
+### ==========================================
+# Para estos endpoints, el usuario del token DEBE estar en el grupo 'ADMIN' de Cognito.
+# Si no lo está, recibirás un 403 Forbidden.
+
+### Crear una nueva regla
+POST {{host}}/api/rules
+Authorization: Bearer {{auth_token}}
+Content-Type: application/json
+
+{
+  "name": "Regla de Stock Crítico",
+  "description": "Notificar cuando el inventario baje de 5 unidades",
+  "isActive": true
+}
+
+### Actualizar una regla existente
+PUT {{host}}/api/rules/1
+Authorization: Bearer {{auth_token}}
+Content-Type: application/json
+
+{
+  "name": "Regla de Stock Crítico (Actualizada)",
+  "description": "Notificar cuando el inventario baje de 10 unidades",
+  "isActive": true
+}
+
+### Activar/Desactivar regla (Toggle)
+PATCH {{host}}/api/rules/1/toggle
+Authorization: Bearer {{auth_token}}
+Accept: application/json
